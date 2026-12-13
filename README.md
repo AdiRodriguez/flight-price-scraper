@@ -1,4 +1,4 @@
-```markdown
+
 # ✈️ Automated Flight Price Scraper & Alert System
 
 A Python-based web scraping and price-monitoring tool that tracks round-trip flight deals on Kayak, structures the scraped data into Pandas DataFrames, visualizes flexible-date price trends, and sends automated email alerts when fares drop below a target threshold.
