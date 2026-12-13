@@ -102,6 +102,6 @@ python Scraper.py
 
 ```
 
-That's ready to paste straight into a `README.md` file at the root of your repo. If you have a screenshot of the Matplotlib graph or the Pandas output table, dropping one into the README makes it even stronger for recruiters.
+
 
 ```
