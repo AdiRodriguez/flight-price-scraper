@@ -3,6 +3,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.service import Service
 from bs4 import BeautifulSoup
 from time import sleep
+import os
 import re
 import pandas as pd
 
@@ -10,7 +11,6 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
 
-import pandas as pd
 import smtplib
 from email.mime.text import MIMEText
 
@@ -165,11 +165,11 @@ def ERROR(function_name, class_name, exit_or_pass):
         raise SystemExit
 
 def send_email(price, target_price):
-    sender_email = 'ady.rodriguez123321@gmail.com'
-    receiver_email = 'ady.rodriguez123321@gmail.com'  
+    sender_email = os.getenv('SENDER_EMAIL', 'your_email@example.com')
+    receiver_email = os.getenv('RECEIVER_EMAIL', 'recipient_email@example.com')
     smtp_server = 'smtp.gmail.com'  #SMTP server
-    smtp_username = 'ady.rodriguez123321@gmail.com'  
-    smtp_password = 'mlcy spbs tydy opxx'  #SMTP password
+    smtp_username = os.getenv('SMTP_USERNAME', 'your_email@example.com')
+    smtp_password = os.getenv('SMTP_PASSWORD', 'your_app_password_here')  #SMTP password
     message = f"The flight price is below ${target_price}: {price}\n\n go to:{URL} to quickly buy it!"
     msg = MIMEText(message)
     msg['From'] = sender_email
